@@ -8,6 +8,7 @@ namespace ListaEnlazadaImagenes
     public partial class GaleriaImagenes : Form
     {
         private ListaSimpleEnlazada galeriaImagenes;
+
         public GaleriaImagenes()
         {
             InitializeComponent();
@@ -42,13 +43,11 @@ namespace ListaEnlazadaImagenes
         private void ActualizarPictureBox(Image img)
         {
             if (img != null)
-            {
                 pictureBoxImagen.Image = img;
-            }
         }
 
         /// <summary>
-        /// Asigna a los botones transparencia e imagen
+        /// Quita a los botones el estilo por default y los deja transparentes, también asigna una imagen (si la tuviera)
         /// </summary>
         /// <param name="ruta"></param>
         /// <param name="boton"></param>
@@ -66,7 +65,7 @@ namespace ListaEnlazadaImagenes
             boton.TabStop = false;
             boton.Cursor = Cursors.Hand;
 
-            if(ruta != "")
+            if(ruta != "") //si no hay ruta no le coloca imagen y queda transparente
             {
                 boton.Image = Image.FromFile(ruta);
                 boton.ImageAlign = ContentAlignment.MiddleCenter;
@@ -75,35 +74,52 @@ namespace ListaEnlazadaImagenes
 
         #region Botones
 
+        /// <summary>
+        /// Obtiene la imagen anterior (si la hubiera) y actualiza la imagen en pantalla.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void btnAnterior_Click(object sender, EventArgs e)
         {
             Image anteriorImg = galeriaImagenes.ObtenerImagenAnterior();
 
             if (anteriorImg != null)
-            {
                 ActualizarPictureBox(anteriorImg);
-            } 
-
         }
 
+        /// <summary>
+        /// Obtiene la imagen siguiente (si la hubiera) y actualiza la imagen en pantalla.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void btnSiguiente_Click(object sender, EventArgs e)
         {
             // Esto llama al método de la lista enlazada que avanza el puntero interno
             Image siguienteImg = galeriaImagenes.ObtenerSiguienteImagen();
 
             // Actualiza la UI
-            ActualizarPictureBox(siguienteImg);
+            if (siguienteImg != null)
+                ActualizarPictureBox(siguienteImg);
         }
 
+        /// <summary>
+        /// Esto llama al método de la lista enlazada que resetea el puntero 'actual' a 'Cabeza'
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void btnReiniciar_Click(object sender, EventArgs e)
         {
-            // Esto llama al método de la lista enlazada que resetea el puntero 'actual' a 'Cabeza'
             galeriaImagenes.Reiniciar();
 
             // Actualiza la UI con la imagen de la Cabeza
             ActualizarPictureBox(galeriaImagenes.ObtenerImagenActual());
         }
 
+        /// <summary>
+        /// Se devuelve al menú principal
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void btnSalir_Click(object sender, EventArgs e)
         {
             Inicio inicio = new Inicio();

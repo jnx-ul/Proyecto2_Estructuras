@@ -16,7 +16,7 @@ namespace ListaSimplementeEnlazadaVideo
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new TVOnline());
+            Application.Run(new Form1());
         }
     }
 }

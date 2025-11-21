@@ -14,7 +14,6 @@ namespace ListaEnlazadaImagenes
             configuracionBotones(@"Imagenes\GoogleChrome.png", btnChrome);
             configuracionBotones(@"Imagenes\Fotos.png", btnFotos);
             configuracionBotones(@"Imagenes\TVOnline.png", btnTVOnline);
-
         }
 
         #region Métodos privados
@@ -62,9 +61,9 @@ namespace ListaEnlazadaImagenes
 
         private void btnTVOnline_Click(object sender, System.EventArgs e)
         {
-            TVOnline tvOnline = new TVOnline();
+            Form1 tvOnline = new Form1();
             tvOnline.Show();
-            this.Hide();
+          // this.Hide();
         }
         #endregion
 

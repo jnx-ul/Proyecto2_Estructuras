@@ -10,10 +10,10 @@ using System.Windows.Forms;
 
 namespace ListaSimplementeEnlazadaVideo
 {
-    public partial class TVOnline : Form
+    public partial class Form1 : Form
     {
         private ListaDobleEnlazadaCanales galeriaCanales;
-        public TVOnline()
+        public Form1()
         {
             InitializeComponent();
             InicializarCanales();

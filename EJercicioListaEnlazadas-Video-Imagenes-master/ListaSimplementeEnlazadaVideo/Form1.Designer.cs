@@ -1,6 +1,6 @@
 ﻿namespace ListaSimplementeEnlazadaVideo
 {
-    partial class TVOnline
+    partial class Form1
     {
         /// <summary>
         /// Variable del diseñador necesaria.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(TVOnline));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.btnSiguiente = new System.Windows.Forms.Button();
             this.lblNombreCanal = new System.Windows.Forms.Label();
             this.btnReiniciar = new System.Windows.Forms.Button();
